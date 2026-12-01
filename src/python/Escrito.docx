@@ -1,0 +1,370 @@
+1 Carátula
+Alumnos del equipo: 
+Castillo Ruiz Axael.
+De La Torre García Kevin Francisco.
+Díaz Arévalo Morían Alexandr.
+Hidalgo Magallon Diego Raúl. 
+Martínez Díaz Rodrigo.
+Millan Cesario Elian Alberto.
+
+SEMESTRE Y GRUPO: M7A.
+ESCUELA: TecNM | Tecnológico Nacional de México Campus Iztapalapa.
+TURNO: Matutino.
+PROYECTO: Marcadora controlada por microcontrolador simulando el proceso de un PLC.
+ASIGNATURA: Sistemas Inteligentes / Microcontroladores. 
+PROFESOR: Soria Frias Sigfrido Oscar. 
+ 
+2 Resumen y palabras clave
+Contenido
+1 Carátula	1
+2 Resumen y palabras clave	2
+3 Índices y nomenclatura	4
+4 Introducción	4
+5 Planteamiento del problema	4
+6 Justificación	5
+7 Objetivos	6
+Objetivo general	6
+Objetivos específicos	6
+8 Alcances, limitaciones y aceptación	7
+8.1 Alcances	7
+8.2 Limitaciones	7
+8.3 Criterios de aceptación	8
+9 Marco teórico	9
+9.1 Procesos de marcado térmico	9
+9.2 Características térmicas de los materiales	10
+9.3 Variables de operación del proceso	10
+9.4 Controladores embebidos	11
+A. STM32 NUCLEO-F446RE	11
+B. ESP32	11
+9.4.1 Comparación técnica de los controladores	12
+9.5 Sensores de temperatura	13
+9.6 Actuadores eléctricos lineales	14
+9.7 Finales de carrera y sensores de posición	14
+9.8 Control de temperatura y temporización	15
+9.9 Seguridad en máquinas y paro de emergencia	15
+9.10 Estado del arte y alternativas tecnológicas	16
+10 Requerimientos y especificaciones	16
+10.1 Requerimientos funcionales	16
+10.2 Requerimientos eléctricos y electrónicos	17
+10.3 Requerimientos mecánicos y térmicos	18
+10.4 Tabla preliminar de especificaciones	18
+11 Metodología y planificación	19
+11.1 Análisis del proceso y recopilación de información	20
+11.2 Investigación y comparación de alternativas	20
+11.3 Diseño conceptual del sistema	20
+11.4 Diseño eléctrico, electrónico y mecánico	20
+11.5 Programación del controlador	21
+11.6 Construcción e integración	21
+11.7 Pruebas y validación	21
+11.8 Conocimiento empírico y consulta técnica	21
+12 Desarrollo técnico y programación	21
+13 Seguridad y riesgos	22
+13.1 Identificación de riesgos	22
+13.2 Paro de emergencia	23
+13.3 Protección térmica	23
+14 Plan de pruebas	24
+15 Resultados y análisis	26
+16 Referencias (preliminares)	26
+
+
+
+3 Índices y nomenclatura
+
+
+4 Introducción
+
+
+5 Planteamiento del problema
+En diversos procesos de personalización y fabricación de productos textiles o artículos de piel se requiere la aplicación controlada de calor para transferir, grabar o marcar diseños sobre la superficie de los materiales. Estos procesos pueden realizarse mediante herramientas de operación manual o equipos que requieren la intervención constante del operador para controlar la temperatura, el tiempo de contacto y la presión aplicada durante el marcado.
+La operación manual de estos procedimientos puede ocasionar variaciones en la calidad del marcado debido a diferencias en la temperatura de trabajo, el tiempo de exposición y la presión ejercida sobre el material. Asimismo, la repetición continua del proceso puede generar dificultades para mantener condiciones de operación uniformes, especialmente cuando se utilizan materiales con propiedades térmicas diferentes.
+Ante esta situación, se plantea el desarrollo de un sistema automatizado de marcado térmico de diferentes materiales, que permita controlar las principales variables involucradas en el proceso mediante un sistema electrónico programable. El equipo contempla la selección del material de trabajo, la regulación y supervisión de la temperatura de una resistencia, así como el accionamiento de un mecanismo eléctrico que permita realizar el contacto entre el sello de marcado y la superficie del material.
+Así mismo, se requiere incorporar elementos de detección que permitan verificar las posiciones del mecanismo, una interfaz de visualización para informar al operador sobre las condiciones de funcionamiento y un sistema de paro de emergencia que permita interrumpir el calentamiento y ejecutar una estrategia de liberación del material.
+Por ello, el problema consiste en desarrollar un sistema de control que coordine el calentamiento, el posicionamiento del mecanismo y el tiempo de aplicación térmica, considerando las características particulares de los materiales y las condiciones de seguridad necesarias para obtener un proceso de marcado controlado y repetible. Automatizando el proceso con lo aprendido en las asignaturas de Sistemas Inteligentes / Microcontroladores.
+
+6 Justificación
+El desarrollo de un sistema automatizado de marcado térmico supone una oportunidad para integrar conocimientos de electrónica, programación de microcontroladores, instrumentación, control y automatización de la temperatura y mecanismos eléctricos en una aplicación práctica.
+La implementación de un sistema de control programable permitirá coordinar las diferentes etapas del proceso de marcado, desde la selección del material hasta el retorno del mecanismo a su posición inicial. Mediante la incorporación de un sensor de temperatura será posible supervisar las condiciones térmicas a las que se trabaja, mientras que los finales de carrera permitirán verificar las posiciones del actuador durante su desplazamiento.
+De igual manera, la separación entre los circuitos de control y potencia permitirá accionar dispositivos que requieren tensiones y corrientes superiores a las que puede proporcionar directamente el microcontrolador, mediante etapas de conmutación dimensionadas de acuerdo con las características eléctricas de cada carga.
+La incorporación de una pantalla LCD y un indicador luminoso RGB debería facilitar la interacción entre el operador y el equipo, proporcionando información sobre el material seleccionado y los estados de funcionamiento. De esta forma, la supervisión de la temperatura durante los periodos de operación y enfriamiento permitirá establecer condiciones de espera entre ciclos, evitando que el operador inicie nuevas piezas antes de alcanzar las condiciones térmicas establecidas.
+Finalmente, el proyecto permitirá desarrollar e integrar un sistema embebido con características de automatización secuencial, aplicando principios de control similares a los empleados en sistemas industriales. Su realización contribuirá al fortalecimiento de competencias con las que debe contar un futuro ingeniero Mecatrónico.
+
+7 Objetivos
+Objetivo general
+Desarrollar un sistema automatizado de marcado térmico de diferentes materiales mediante un controlador embebido, la integración de sensores, actuadores y circuitos de potencia, para coordinar las condiciones de temperatura, posicionamiento y tiempo de aplicación durante el proceso de marcado sobre diferentes materiales.
+
+Objetivos específicos
+1.	Identificar los requerimientos funcionales y las características térmicas de los materiales considerados para establecer las condiciones de operación del sistema de marcado.
+2.	Seleccionar los componentes electrónicos, sensores, actuadores y dispositivos de potencia necesarios para el control de temperatura, la detección de posiciones y el accionamiento del mecanismo.
+3.	Diseñar la arquitectura electrónica y eléctrica del sistema, estableciendo la separación entre los circuitos de control y potencia, así como las conexiones de entradas, salidas y dispositivos de protección.
+4.	Programar el controlador mediante una estructura de control secuencial que gestione la selección de materiales, el calentamiento, el desplazamiento del actuador, los tiempos de marcado y las condiciones de espera.
+5.	Integrar los elementos de medición, accionamiento, visualización y señalización para coordinar las diferentes etapas del proceso automatizado.
+6.	Evaluar el funcionamiento del sistema mediante pruebas de temperatura, posicionamiento, temporización y respuesta ante condiciones de emergencia, con el propósito de verificar el cumplimiento de los requerimientos establecidos.
+
+
+
+8 Alcances, limitaciones y aceptación
+8.1 Alcances
+El proyecto contempla el diseño, desarrollo e integración de un sistema automatizado de marcado térmico destinado al trabajo con diferentes materiales, inicialmente considerados como piel, vinil y tela.
+El sistema estará conformado por un controlador embebido encargado de gestionar las operaciones mediante una secuencia programada. Se contempla la incorporación de una placa calefactora con un sello de marcado, un sensor para la medición de temperatura, un actuador eléctrico para realizar el movimiento de descenso y retorno, y dos finales de carrera para detectar las posiciones superior e inferior del mecanismo.
+Asimismo, se integrarán circuitos de potencia independientes para el accionamiento de los dispositivos que requieran una alimentación diferente a la proporcionada por el controlador. La interfaz de operación incluirá botones para habilitar el sistema y seleccionar el material, una pantalla LCD para visualizar información de funcionamiento y un indicador RGB para comunicar los estados operativos.
+El desarrollo también contempla la implementación de una secuencia de control que permita supervisar el calentamiento, ejecutar el marcado durante un tiempo determinado, retornar el mecanismo a su posición inicial y establecer periodos de espera relacionados con las condiciones térmicas de la placa.
+Finalmente, se considera la incorporación de un paro de emergencia y mecanismos de protección que permitan interrumpir el calentamiento y gestionar la liberación del material ante una situación que requiera detener el proceso.
+
+8.2 Limitaciones
+El desarrollo del proyecto estará condicionado por las características físicas, eléctricas y térmicas de los componentes seleccionados, así como por las propiedades de los materiales utilizados durante las pruebas.
+Las temperaturas y los tiempos de marcado deberán determinarse mediante la consulta de información técnica de los materiales y la realización de pruebas experimentales, debido a que no existe un único valor de operación aplicable a todos los tipos de piel, vinil y tela.
+La capacidad de calentamiento estará limitada por la potencia de la resistencia, las características de la placa y las condiciones de transferencia de calor hacia el material.
+El movimiento del mecanismo dependerá de la capacidad del actuador eléctrico seleccionado, por lo que la fuerza de aplicación, la velocidad de desplazamiento y el recorrido estarán sujetos a sus especificaciones técnicas y a las características mecánicas de la estructura.
+De igual manera, la precisión de la medición térmica dependerá del sensor seleccionado, de su ubicación y de la diferencia de temperatura que pueda existir entre la resistencia calefactora y la superficie de marcado.
+Finalmente, la selección definitiva del controlador, los dispositivos de potencia, los finales de carrera y los elementos de protección estará sujeta a la disponibilidad de componentes y a los requerimientos eléctricos y de seguridad del sistema.
+Incluso muchos de los limites los tendremos que establecer a base de prueba y error, aplicando puro conocimiento empírico.
+
+8.3 Criterios de aceptación
+Para considerar que el sistema cumple con los requerimientos establecidos, se contemplan los siguientes criterios:
+•	El controlador deberá permitir habilitar y deshabilitar el sistema mediante los elementos de mando establecidos.
+•	La selección de material deberá permitir elegir una sola configuración de operación a la vez.
+•	El sensor deberá proporcionar lecturas de temperatura que puedan visualizarse en la pantalla LCD.
+•	El sistema deberá controlar el calentamiento de acuerdo con las condiciones térmicas establecidas para cada material.
+•	El actuador deberá ejecutar los movimientos de descenso y retorno de acuerdo con la secuencia programada.
+•	Los dos finales de carrera deberán detectar correctamente las posiciones superior e inferior del mecanismo.
+•	El tiempo de permanencia del sello sobre el material deberá corresponder con el valor configurado para el proceso.
+•	El indicador RGB deberá comunicar de manera diferenciada los estados de disponibilidad, operación, espera térmica y emergencia.
+•	El sistema deberá impedir el inicio de un nuevo ciclo cuando no se cumplan las condiciones de operación establecidas.
+•	El paro de emergencia deberá interrumpir el calentamiento y activar la estrategia de liberación del material definida para el mecanismo, sin generar un reinicio automático del proceso.
+•	El funcionamiento deberá verificarse mediante pruebas que permitan documentar las condiciones de temperatura, desplazamiento, temporización y seguridad.
+
+9 Marco teórico
+9.1 Procesos de marcado térmico
+El marcado térmico comprende diferentes procedimientos en los que se utiliza energía calorífica para modificar, transferir o fijar una imagen, diseño o identificación sobre la superficie de un material. Entre estos procedimientos se encuentran el grabado mediante sellos calientes, el estampado térmico y la transferencia de vinil mediante presión y temperatura.
+El funcionamiento de estos procesos depende principalmente de tres variables: temperatura, tiempo de contacto y presión aplicada. La interacción entre ellas determina la calidad del resultado, la adherencia del diseño y la posibilidad de producir alteraciones no deseadas en el material.
+En los procesos de transferencia de vinil textil, por ejemplo, la temperatura permite activar el adhesivo del material, mientras que el tiempo y la presión favorecen su unión con la superficie de la tela. De acuerdo con Siser, estos tres parámetros deben ajustarse de acuerdo con el tipo de vinil y el sustrato utilizado, ya que una aplicación insuficiente puede ocasionar desprendimientos, mientras que una exposición excesiva puede deteriorar el adhesivo o dejar marcas sobre la prenda[1] .
+9.2 Características térmicas de los materiales
+La selección de las condiciones de marcado requiere conocer el comportamiento de los materiales ante la exposición al calor. Cada material presenta propiedades diferentes, como conductividad térmica, capacidad calorífica, temperatura de ablandamiento, resistencia térmica y sensibilidad a la presión.
+Piel o cuero. El comportamiento térmico depende del tipo de piel, su proceso de curtido, acabado, humedad y tratamiento superficial. El marcado mediante sellos calientes requiere controlar la temperatura y el tiempo de contacto para obtener una impresión definida sin ocasionar quemaduras, endurecimiento o deterioro superficial.
+Vinil. Es necesario distinguir entre vinil textil de transferencia térmica (HTV) y otros materiales fabricados con PVC u otros polímeros. El HTV utiliza una capa adhesiva que se activa mediante una combinación específica de temperatura, presión y tiempo. Por otra parte, no todos los viniles están diseñados para calentarse directamente mediante un sello. 
+Tela. La respuesta térmica depende de la composición de sus fibras, su estructura, espesor, tratamientos y acabados. Las fibras naturales y sintéticas pueden presentar comportamientos distintos ante el calentamiento, por lo que las condiciones de marcado deberán determinarse para cada tipo de tela considerado.
+En consecuencia, no se establecerá una temperatura universal para los tres materiales. Pero las temperaturas que logremos poner para los parámetros los sacaremos de la investigación, del conocimiento empírico de un integrante del equipo, y de pruebas ya realizadas al probar el proyecto.
+9.3 Variables de operación del proceso
+Las principales variables que intervienen en el marcado térmico son:
+•	Temperatura de la placa: determina la energía térmica disponible para realizar el marcado.
+•	Tiempo de contacto: establece la duración durante la cual el sello permanece presionando el material.
+•	Presión de aplicación: influye en el contacto entre el sello y la superficie.
+•	Tiempo de calentamiento: corresponde al periodo necesario para alcanzar la temperatura de operación.
+•	Tiempo de enfriamiento: permite que la placa disminuya su temperatura antes de iniciar un nuevo ciclo, cuando así lo requiera el proceso.
+•	Temperatura ambiente: puede influir en las pérdidas de calor y en el tiempo requerido para recuperar la temperatura de operación.
+La relación entre estas variables deberá considerarse durante el diseño del sistema de control, debido a que modificar una de ellas puede afectar el resultado final.
+9.4 Controladores embebidos
+Un controlador embebido es un dispositivo electrónico programable que permite procesar señales de entrada, ejecutar instrucciones y generar señales de salida para controlar un proceso o sistema.
+Para el desarrollo del proyecto se consideran dos alternativas: la placa STM32 NUCLEO-F446RE y un módulo basado en ESP32. Ambas permiten implementar una secuencia de control, adquirir información de sensores y accionar dispositivos externos mediante etapas de potencia.
+A. STM32 NUCLEO-F446RE
+Es una tarjeta de desarrollo basada en el microcontrolador STM32F446RET6, perteneciente a la familia STM32F4 y con núcleo ARM Cortex-M4 [2] .
+Entre sus características principales se encuentran:
+•	Frecuencia de operación de hasta 180 MHz.
+•	Memoria Flash de 512 KB.
+•	Memoria SRAM de hasta 128 KB.
+•	Tres convertidores analógico-digitales de 12 bits.
+•	Temporizadores de propósito general y temporizadores orientados al control de motores.
+•	Interfaces de comunicación como UART, SPI e I²C.
+Estas características permiten implementar tareas de adquisición de temperatura, temporización, lectura de sensores, control secuencial y generación de señales PWM.
+B. ESP32 
+ESP32-WROOM-32
+Espressif Systems
+Es un módulo basado en el microcontrolador ESP32, con arquitectura Xtensa LX6 de 32 bits y capacidad de procesamiento de doble núcleo [3].
+Entre sus características principales se encuentran:
+•	Procesador Xtensa LX6 de doble núcleo, con frecuencia de hasta 240 MHz.
+•	Memoria SRAM de 520 KB.
+•	Memoria Flash de 4 MB en el módulo ESP32-WROOM-32.
+•	Conectividad Wi-Fi 802.11 b/g/n.
+•	Bluetooth 4.2 y Bluetooth Low Energy.
+•	Hasta 32 GPIO disponibles en el módulo, sujetos a las restricciones de asignación y conexión.
+•	Convertidores analógico-digitales (ADC) de 12 bits.
+•	Convertidores digital-analógicos (DAC).
+•	Interfaces de comunicación UART, SPI e I²C.
+•	Controladores PWM para aplicaciones generales y control de motores.
+Estas características permiten desarrollar aplicaciones de automatización, adquisición de señales, control de actuadores y comunicación inalámbrica. Su capacidad de procesamiento y disponibilidad de periféricos permiten implementar la secuencia de operación propuesta para el sistema de marcado térmico.
+9.4.1 Comparación técnica de los controladores
+Característica	ESP32 convencional (WROOM-32)	STM32 NUCLEO-F446RE
+Fabricante	Espressif Systems	STMicroelectronics
+Arquitectura	Xtensa LX6	ARM Cortex-M4
+Núcleos	2	1
+Frecuencia máxima	240 MHz	180 MHz
+Memoria RAM	520 KB SRAM	128 KB SRAM + 4 KB
+Memoria Flash	4 MB	512 KB
+ADC	12 bits	12 bits
+DAC	2 canales integrados	No integrado en el STM32F446RE
+Temporizadores	Múltiples periféricos de temporización	17 temporizadores
+PWM	Sí	Sí
+Wi-Fi	Integrado	No integrado
+Bluetooth	Integrado	No integrado
+UART, SPI e I²C	Sí	Sí
+Depuración	Según tarjeta de desarrollo y herramientas utilizadas	ST-LINK integrado
+Alimentación lógica	3.3 V	3.3 V
+
+
+9.5 Sensores de temperatura
+Los sensores de temperatura permiten transformar una variable térmica en una señal eléctrica que puede ser interpretada por un sistema de control. En el proyecto se requiere medir la temperatura de la placa de marcado para supervisar el calentamiento y determinar cuándo se cumplen las condiciones necesarias para iniciar o repetir un ciclo [4].
+Entre las alternativas que pueden estudiarse se encuentran:
+Termopar tipo K. Está constituido por dos conductores metálicos diferentes que generan una pequeña tensión eléctrica relacionada con la diferencia de temperatura entre sus uniones. Es una alternativa utilizada en aplicaciones industriales y procesos de calentamiento. Su señal requiere acondicionamiento y compensación de unión fría para obtener una lectura adecuada. 
+RTD PT100. Es un sensor resistivo de platino cuya resistencia eléctrica cambia con la temperatura. Permite realizar mediciones precisas y estables, aunque requiere un circuito de acondicionamiento apropiado para interpretar su resistencia.
+Hay otros, pero creo que para nosotros usar el PT100 que ya lo usamos por una practica con el profesor Sigfrido, nos permite usar un componente que ya tenemos y que ya sabemos utilizar.
+9.6 Actuadores eléctricos lineales
+Un actuador eléctrico lineal es un dispositivo que transforma el movimiento rotativo de un motor eléctrico en un desplazamiento rectilíneo. Generalmente utiliza mecanismos de husillo, engranajes y una estructura telescópica para producir movimientos de extensión y retracción.
+Para el proyecto, este dispositivo permitirá realizar el desplazamiento vertical del sello de marcado, controlar el contacto con el material y regresar a una posición superior después de finalizar el tiempo de aplicación.
+9.7 Finales de carrera y sensores de posición
+Los finales de carrera son dispositivos que permiten detectar la llegada de un mecanismo a una posición determinada. Su señal puede utilizarse para detener un movimiento, habilitar una etapa del proceso o verificar que se haya alcanzado una condición de operación.
+Se consideran dos alternativas principales:
+Final de carrera mecánico. Funciona mediante un mecanismo de contacto que cambia el estado de sus contactos eléctricos cuando una pieza móvil acciona su palanca, rodillo o pulsador.
+Como referencia industrial, la serie Omron D4N ofrece modelos con protección IP67 y un intervalo de temperatura ambiente de operación de -30 a 70 °C [5]. 
+Sensor fotoeléctrico. Detecta la presencia o posición de un objeto mediante un haz de luz. Puede operar sin contacto físico, aunque requiere considerar la alineación, distancia de detección, suciedad y condiciones ambientales.
+Como referencia, la serie Omron E3Z trabaja con alimentación de 12 a 24 VDC y especifica un intervalo de temperatura ambiente de operación de -25 a 55 °C para modelos comunes [6].
+9.8 Control de temperatura y temporización
+El control de temperatura consiste en regular la energía suministrada a una fuente de calor con base en la medición de un sensor. El sistema compara la temperatura medida con un valor de referencia y determina si debe aumentar, disminuir o interrumpir el calentamiento.
+Para el proyecto podrá estudiarse un control de tipo todo/nada, en el que la resistencia se activa cuando la temperatura se encuentra por debajo de un límite y se desactiva al alcanzar el límite superior. También podrá analizarse un control PID si las características del sistema térmico justifican su implementación.
+La temporización permitirá establecer la duración del contacto entre el sello y el material, así como los periodos de espera y enfriamiento. Estas funciones podrán implementarse mediante temporizadores internos del microcontrolador.
+La estrategia deberá considerar la inercia térmica de la placa, ya que la temperatura puede continuar aumentando o disminuir lentamente después de modificar la alimentación de la resistencia.
+9.9 Seguridad en máquinas y paro de emergencia
+El diseño de sistemas automatizados requiere considerar los riesgos eléctricos, térmicos y mecánicos que pueden presentarse durante su operación.
+Entre los principales peligros del proyecto se encuentran las quemaduras por contacto con la placa calefactora, el atrapamiento durante el desplazamiento del actuador, los cortocircuitos, la sobrecorriente y las fallas de los sensores.
+La norma ISO 13850:2015 establece principios de diseño para la función de paro de emergencia en maquinaria, independientemente del tipo de energía utilizada. También señala que la función de emergencia no debe confundirse con otras funciones como la inversión del movimiento, el frenado o la desconexión, que pueden formar parte de la estrategia de seguridad según el análisis de riesgos [7].
+9.10 Estado del arte y alternativas tecnológicas
+El desarrollo de equipos de marcado térmico y transferencia de diseños utiliza diferentes combinaciones de elementos de calentamiento, control de temperatura, temporización y mecanismos de aplicación de presión.
+En los sistemas comerciales de transferencia térmica se observa la importancia de controlar conjuntamente temperatura, tiempo y presión. Por otra parte, los actuadores lineales eléctricos permiten automatizar desplazamientos que anteriormente podían realizarse mediante mecanismos manuales o sistemas neumáticos.
+La integración de microcontroladores permite reunir estas funciones en una sola arquitectura de control, supervisar las condiciones del proceso y adaptar los parámetros de operación mediante configuraciones programables.
+En este proyecto se propone comparar dos plataformas de control y diferentes tecnologías de medición, detección y accionamiento, con el propósito de seleccionar una combinación que cumpla los requerimientos técnicos y económicos del sistema.
+
+10 Requerimientos y especificaciones
+En este apartado se establecerán las condiciones técnicas y funcionales que deberá cumplir el sistema automatizado de marcado térmico de diferentes materiales. Los requerimientos servirán como base para seleccionar los componentes, diseñar los circuitos, desarrollar el programa y verificar el funcionamiento del prototipo.
+10.1 Requerimientos funcionales
+1.	El sistema deberá permitir habilitar y deshabilitar la operación mediante un botón de control general.
+2.	Deberá permitir seleccionar entre tres configuraciones de material: piel, vinil y tela.
+3.	La selección deberá establecer los parámetros de temperatura y tiempo correspondientes al material elegido.
+4.	El sistema deberá medir la temperatura de la placa calefactora mediante un sensor externo.
+5.	La temperatura medida deberá visualizarse continuamente en la pantalla LCD.
+6.	El calentamiento deberá controlarse mediante una etapa de potencia independiente del controlador.
+7.	El actuador deberá realizar el movimiento de descenso y retorno de acuerdo con la secuencia programada.
+8.	Dos finales de carrera deberán detectar las posiciones superior e inferior del mecanismo.
+9.	El sistema deberá controlar el tiempo de permanencia del sello sobre el material.
+10.	Al terminar el marcado, el actuador deberá regresar a su posición superior.
+11.	El sistema deberá supervisar la temperatura durante el enfriamiento y establecer las condiciones necesarias para permitir un nuevo ciclo.
+12.	El indicador RGB deberá comunicar los estados de operación, selección, espera térmica y emergencia.
+13.	El paro de emergencia deberá interrumpir el calentamiento y activar la estrategia de liberación del material definida para el mecanismo.
+14.	El sistema deberá impedir el inicio de un ciclo cuando no se cumplan las condiciones de seguridad y disponibilidad.
+10.2 Requerimientos eléctricos y electrónicos
+El sistema deberá contar con una alimentación adecuada para el controlador y los dispositivos electrónicos de control, además de fuentes independientes o ramas de alimentación dimensionadas para la resistencia calefactora y el actuador.
+Las señales de control deberán ser compatibles con los niveles lógicos de la placa seleccionada. Las cargas que demanden una tensión o corriente superior a la capacidad de sus terminales deberán accionarse mediante circuitos de potencia.
+Se deberán considerar las siguientes condiciones:
+•	Compatibilidad entre las tensiones de alimentación de los dispositivos.
+•	Capacidad de corriente de las fuentes.
+•	Protección contra sobrecorriente y cortocircuito.
+•	Aislamiento eléctrico cuando sea necesario.
+•	Disipación térmica de los elementos de potencia.
+•	Protección de las entradas del controlador.
+•	Compatibilidad de las señales de los sensores con los niveles lógicos de la placa.
+10.3 Requerimientos mecánicos y térmicos
+El mecanismo deberá permitir el desplazamiento vertical del sello y mantener una posición estable durante el tiempo de marcado.
+La carrera del actuador deberá ser suficiente para permitir la colocación del material y el contacto controlado con la placa. La fuerza de accionamiento deberá determinarse considerando las características del mecanismo y la presión necesaria para el proceso.
+La placa calefactora deberá alcanzar las condiciones térmicas establecidas para cada material. El sistema deberá medir su temperatura y regular el calentamiento, además de supervisar el enfriamiento entre ciclos.
+10.4 Tabla preliminar de especificaciones
+Parámetro	Requerimiento inicial	Estado
+Controlador	STM32 NUCLEO-F446RE o ESP32-C3 Mini	Por seleccionar
+Tensión lógica	Compatible con GPIO de 3.3 V	Por verificar
+Materiales	Piel, vinil y tela	Por especificar
+Temperatura de marcado	Según material y técnica	Por investigar
+Sensor térmico	Termopar K, PT100 o NTC	Por seleccionar
+Actuador	Lineal eléctrico reversible	Por seleccionar
+Alimentación del actuador	Según modelo, posiblemente 12 o 24 VDC	Por seleccionar
+Carrera del actuador	Según geometría del mecanismo	Por calcular
+Fuerza de aplicación	Según presión requerida	Por calcular
+Detección de posición	Dos finales de carrera	Por seleccionar
+Tiempo de marcado	Configurable por material	Por determinar
+Enfriamiento	Supervisado por temperatura	Por determinar
+Visualización	LCD	Por seleccionar
+Señalización	LED RGB	Por definir
+Paro de emergencia	Circuito de seguridad independiente	Por diseñar
+
+11 Metodología y planificación
+El desarrollo del proyecto se realizó mediante una metodología de diseño e integración de sistemas embebidos, organizada en etapas que permitan identificar las necesidades del proceso, investigar alternativas tecnológicas, diseñar la solución, implementar sus componentes y verificar su funcionamiento.
+La metodología combinará investigación documental, análisis comparativo de componentes, consulta de conocimiento empírico, diseño electrónico y mecánico, programación y pruebas experimentales.
+11.1 Análisis del proceso y recopilación de información
+Se identificaron las características del proceso de marcado térmico, los materiales involucrados y las variables que influyen en el resultado. Se recopilará información mediante fichas técnicas, manuales de fabricantes, publicaciones especializadas y consultas con personas que cuenten con experiencia práctica en el proceso.
+La información obtenida permitirá establecer los requerimientos iniciales y reconocer las condiciones de operación que deberán considerarse durante el diseño.
+11.2 Investigación y comparación de alternativas
+Se estudiaron diferentes opciones de controladores, sensores de temperatura, actuadores eléctricos, finales de carrera y dispositivos de potencia.
+La comparación se realizó mediante criterios técnicos y económicos, considerando compatibilidad eléctrica, capacidad de procesamiento, precisión, fuerza, velocidad, carrera, protección ambiental, disponibilidad y costo.
+11.3 Diseño conceptual del sistema
+Se establecerá la arquitectura general del equipo, identificando los subsistemas de control, potencia, medición, accionamiento, visualización y seguridad.
+Se definirán las señales de entrada y salida, la secuencia de operación y las condiciones que deberán cumplirse para permitir cada etapa del proceso.
+11.4 Diseño eléctrico, electrónico y mecánico
+Se elaboraron los diagramas eléctricos y electrónicos, los esquemas de conexión y la distribución de los componentes.
+También se realizaron los cálculos necesarios para dimensionar las fuentes de alimentación, los circuitos de potencia, el actuador y los elementos de protección.
+11.5 Programación del controlador
+Se desarrolló el programa encargado de coordinar la adquisición de temperatura, la lectura de botones y finales de carrera, la activación de las etapas de potencia, la temporización y la visualización de los estados del sistema.
+La programación se organizó mediante módulos y una máquina de estados que permita mantener una secuencia de operación ordenada.
+11.6 Construcción e integración
+Se realizó el montaje de los circuitos, la instalación de sensores y actuadores, la integración de la placa calefactora y la conexión de los elementos de interfaz.
+Se verificará la compatibilidad de las señales, la alimentación y las protecciones antes de realizar pruebas de operación.
+11.7 Pruebas y validación
+Se realizarán pruebas individuales de los subsistemas y posteriormente pruebas de integración. Se registrarán las variables de temperatura, tiempos, desplazamientos y respuesta ante condiciones anormales.
+Los resultados se compararán con los requerimientos y criterios de aceptación establecidos.
+11.8 Conocimiento empírico y consulta técnica
+Se contempla la consulta de una persona con experiencia laboral en procesos relacionados con el marcado térmico, con el propósito de obtener información sobre las prácticas de operación, materiales utilizados, rangos de temperatura, tiempos de contacto, presión aplicada y problemas frecuentes durante el proceso.
+La información se recopilará mediante preguntas técnicas y observaciones, siempre que sea posible. Posteriormente, se contrastará con documentación de fabricantes y resultados de pruebas experimentales para determinar su pertinencia dentro del diseño.
+
+
+12 Desarrollo técnico y programación
+
+
+13 Seguridad y riesgos
+El diseño del sistema deberá considerar los riesgos relacionados con la energía eléctrica, el calentamiento de la placa y el movimiento del mecanismo de marcado. Se establecerán medidas preventivas para reducir la posibilidad de accidentes durante la operación, mantenimiento y pruebas del equipo.
+13.1 Identificación de riesgos
+Riesgo	Posible consecuencia	Medida preventiva
+Contacto con placa caliente	Quemaduras	Protección física, señalización y control térmico
+Sobretemperatura	Deterioro del material o incendio	Supervisión térmica y protección independiente
+Cortocircuito	Daño eléctrico o incendio	Fusibles y protecciones adecuadas
+Sobrecorriente del actuador	Daño del motor o etapa de potencia	Dimensionamiento y protección eléctrica
+Atrapamiento	Lesiones durante el descenso	Protección mecánica y paro de emergencia
+Fallo de un final de carrera	Movimiento fuera de posición	Supervisión de señales y límites adicionales
+Falla del sensor térmico	Lectura incorrecta y calentamiento inadecuado	Detección de valores inválidos y protección independiente
+Arranque inesperado	Movimiento o calentamiento involuntario	Rearme manual y condiciones de habilitación
+Emisiones de materiales calentados	Exposición a sustancias peligrosas	Identificación de materiales y ventilación apropiada
+
+13.2 Paro de emergencia
+El sistema incorporará un dispositivo de paro de emergencia que permita detener el proceso ante una condición peligrosa.
+La estrategia deberá contemplar la interrupción de la energía de calentamiento y la liberación del material. El retorno del actuador se analizará como parte de la función de seguridad, debido a que un movimiento automático de retracción también puede representar un riesgo si el operador tiene una mano dentro de la zona de movimiento.
+Por lo tanto, el diseño deberá determinar si la liberación puede realizarse mediante una parada controlada, un mecanismo de retorno seguro o una alternativa mecánica. La estrategia no se definirá únicamente por conveniencia de programación.
+Se tomará como referencia la norma ISO 13850:2015 para los principios de diseño del paro de emergencia y la IEC 60204-1 para los aspectos relacionados con el equipo eléctrico de máquinas. 
+13.3 Protección térmica
+La supervisión de temperatura deberá permitir detectar condiciones anormales y evitar que el calentamiento continúe sin control.
+El indicador naranja se utilizará para comunicar una condición de espera térmica o advertencia operativa, mientras que las condiciones críticas deberán tener una respuesta de protección definida. La señalización luminosa no sustituirá la interrupción física de la energía cuando sea necesaria.
+También se deberá considerar una protección independiente de sobretemperatura, por ejemplo, mediante un termostato o limitador térmico adecuado a la aplicación.
+
+14 Plan de pruebas
+Se establecerá un conjunto de pruebas para verificar el funcionamiento de los subsistemas y el cumplimiento de los requerimientos del proyecto.
+Las pruebas se realizarán inicialmente de manera individual y posteriormente mediante la integración de todos los componentes.
+Prueba	Procedimiento general	Criterio de aceptación
+Alimentación	Verificar las tensiones de las fuentes.	Valores dentro de los rangos nominales.
+Controlador	Verificar las entradas y salidas.	Respuesta correcta a las señales.
+Selección de material	Accionar cada botón de selección.	Una sola selección activa.
+Sensor térmico	Comparar la lectura con un instrumento de referencia.	Error dentro de la tolerancia definida.
+Control de calentamiento	Verificar la activación y desactivación de la resistencia.	Regulación conforme al intervalo configurado.
+LCD y RGB	Comprobar la información mostrada y los colores del indicador.	Indicaciones correspondientes al estado del sistema.
+Actuador	Ejecutar los movimientos de extensión y retracción.	Movimiento correcto y sin sobrecarga.
+Finales de carrera	Activar cada detector de posición.	Detección correcta de ambas posiciones.
+Temporización	Medir el tiempo de permanencia del actuador.	Tiempo dentro de la tolerancia definida.
+Secuencia completa	Ejecutar un ciclo de operación.	Cumplimiento del orden de operación establecido.
+Espera térmica	Verificar la condición de enfriamiento.	Bloqueo de un nuevo ciclo hasta cumplir el criterio establecido.
+Emergencia	Activar el paro de emergencia durante diferentes etapas.	Interrupción del calentamiento y respuesta segura del mecanismo.
+
+
+15 Resultados y análisis
+Todavía no se construye el prototipo, por lo que no hay pruebas, ni registro por el momento.
+
+16 Referencias (preliminares)
+[1]	“Vinilo adhesivo (PSV) – Tienda Siser.” Accessed: Oct. 29, 2026. [Online]. Available: https://siserstore.com/pages/decal-vinyl
+[2]	“STM32F446RE | Producto - STMicroelectronics.” Accessed: Oct. 29, 2026. [Online]. Available: https://www.st.com/en/microcontrollers-microprocessors/stm32f446re.html?utm_source=chatgpt.com
+[3]	“Hoja de datos del ESP32-WROOM-32 | Documentación de Espressif.” Accessed: Oct. 29, 2026. [Online]. Available: https://documentation.espressif.com/esp32-wroom-32_datasheet_en.html?utm_source=chatgpt.com
+[4]	“Tabla comparativa de tipos de termopares | TE Connectivity.” Accessed: Oct. 29, 2026. [Online]. Available: https://www.te.com/en/products/sensors/temperature-sensors/resources/thermocouple-types.html?utm_source=chatgpt.com
+[5]	“Interruptor de límite de seguridad D4N/Especificaciones | Automatización industrial OMRON.” Accessed: Oct. 29, 2026. [Online]. Available: https://www.ia.omron.com/products/family/1497/specification.html?utm_source=chatgpt.com
+[6]	“Sensor fotoeléctrico compacto E3Z con amplificador integrado/Especificaciones | OMRON Automatización Industrial.” Accessed: Oct. 29, 2026. [Online]. Available: https://www.ia.omron.com/products/family/407/specification.html?utm_source=chatgpt.com
+[7]	“ISO 13850:2015 - Seguridad de la maquinaria — Función de parada de emergencia — Principios de diseño.” Accessed: Oct. 29, 2026. [Online]. Available: https://www.iso.org/standard/59970.html?utm_source=chatgpt.com
+ 
